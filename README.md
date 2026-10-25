@@ -31,6 +31,7 @@ BriefStory helps with both steps:
 - **Teleprompter practice mode**: large memory-anchor cards next to the full answer, which stays blurred until you choose to reveal it, like a flashcard.
 - **Bilingual UI and output**: the interface is available in English and Traditional Chinese, and the story language can be chosen separately.
 - **Light and dark themes** that follow the system setting, with no flash of the wrong theme on load.
+- **History without sign-up**: past inputs and stories are saved per browser (via an anonymous cookie) and can be reopened or deleted.
 - **Responsive and accessible**: keyboard and screen-reader friendly controls, and reduced-motion support.
 
 ## Screenshots
@@ -103,11 +104,14 @@ app/
   api/
     generate/route.ts     POST: create a STAR story
     refine/route.ts       POST: improve a story with extra context
+    stories/route.ts      GET: the current visitor's history
+    stories/[id]/route.ts DELETE: remove one of the visitor's stories
   robots.ts, sitemap.ts, manifest.ts, icon.svg, apple-icon.png
 components/
   generator/              Interactive story generator (client components)
     StoryGenerator.tsx    State and API calls
     StoryForm.tsx, RefinePanel.tsx, StoryResult.tsx, StoryPlaceholder.tsx
+    HistoryDialog.tsx     Past stories: reopen or delete
   TeleprompterModal.tsx   Practice mode dialog
   SiteHeader.tsx, Hero.tsx, FeaturesSection.tsx, SiteFooter.tsx
   LanguageToggle.tsx, ThemeToggle.tsx
@@ -121,7 +125,8 @@ i18n/
   navigation.ts           Locale-aware Link, router, and redirect
 lib/
   dal/stories.ts          Data access layer for stories
-  categories.ts, star.ts, limits.ts, site.ts
+  visitor.ts              Anonymous visitor ID cookie
+  categories.ts, star.ts, limits.ts, site.ts, story-input.ts
 messages/
   en.json, zh-TW.json     UI translations
 types/
@@ -185,13 +190,13 @@ The app is deployed on **AWS Amplify Hosting** using [`amplify.yml`](amplify.yml
 
 ## Roadmap
 
-- User accounts and a personal library of saved stories (the schema and data access layer already include `userId` and `getStoriesByUserId`)
+- User accounts, so history follows you across devices (history is currently per browser)
 - Export stories as PDF or Markdown
 - Per-user rate limiting
 
 ## Privacy
 
-Text you submit is sent to OpenAI to generate the story, and the input and generated story are stored in the database. Please don't paste confidential information.
+Text you submit is sent to OpenAI to generate the story, and the input and generated story are stored in the database. Each browser gets a random, anonymous ID in an HttpOnly cookie so you can see your own history; nobody else can list or delete your stories, and you can delete any entry from the History dialog. Please don't paste confidential information.
 
 ## License
 

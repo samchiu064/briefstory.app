@@ -3,12 +3,12 @@ import { useTranslations } from 'next-intl'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { TeleprompterModal } from '@/components/TeleprompterModal'
-import type { Story } from '@/db/schema'
+import type { PublicStory } from '@/types/story'
 import { categoryKey } from '@/lib/categories'
 import { STAR_STEPS } from '@/lib/star'
 
 interface Props {
-  story: Story
+  story: PublicStory
 }
 
 export function StoryResult({ story }: Props) {

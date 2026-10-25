@@ -86,5 +86,20 @@
   },
   "Footer": {
     "copyright": "© {year} · 由 <link>{name}</link> 打造"
+  },
+  "History": {
+    "open": "歷史紀錄",
+    "title": "你的故事",
+    "description": "在這個瀏覽器產生過的故事。清除 Cookie 後會開始新的紀錄。",
+    "loading": "正在載入你的故事…",
+    "empty": "還沒有故事。產生一個之後就會出現在這裡。",
+    "error": "無法載入歷史紀錄。",
+    "retry": "重試",
+    "refined": "精煉版",
+    "openLabel": "開啟「{title}」",
+    "deleteLabel": "刪除「{title}」",
+    "confirmDelete": "確定刪除",
+    "cancel": "取消",
+    "deleteError": "無法刪除這個故事，請再試一次。"
   }
 }

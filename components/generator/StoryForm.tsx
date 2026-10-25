@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import {
   Card,
+  CardAction,
   CardContent,
   CardDescription,
   CardHeader,
@@ -33,6 +34,8 @@ interface Props {
   error: string | null
   loading: boolean
   onSubmit: (e: React.SubmitEvent) => void
+  // 卡片標題右側的操作（歷史紀錄按鈕）
+  headerAction?: ReactNode
   // 表單下方的額外內容（精煉區塊）
   children?: ReactNode
 }
@@ -47,6 +50,7 @@ export function StoryForm({
   error,
   loading,
   onSubmit,
+  headerAction,
   children,
 }: Props) {
   const t = useTranslations()
@@ -63,6 +67,7 @@ export function StoryForm({
             <CardDescription>{t('Generator.inputDescription')}</CardDescription>
           </div>
         </div>
+        {headerAction && <CardAction>{headerAction}</CardAction>}
       </CardHeader>
       <CardContent>
         <form onSubmit={onSubmit} className="space-y-5">

@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import type { Story } from '@/db/schema'
 
 // 定義 AI 輸出的 Structured Output Schema
 export const StarStoryOutputSchema = z.object({
@@ -24,3 +25,6 @@ export const StarStoryOutputSchema = z.object({
 })
 
 export type StarStoryOutput = z.infer<typeof StarStoryOutputSchema>
+
+// 回傳給前端的故事：不包含訪客 ID（userId）
+export type PublicStory = Omit<Story, 'userId'>

@@ -86,5 +86,20 @@
   },
   "Footer": {
     "copyright": "© {year} · Built by <link>{name}</link>"
+  },
+  "History": {
+    "open": "History",
+    "title": "Your stories",
+    "description": "Stories generated in this browser. Clearing your cookies starts a new history.",
+    "loading": "Loading your stories…",
+    "empty": "No stories yet. Generate one and it will show up here.",
+    "error": "Couldn't load your history.",
+    "retry": "Try again",
+    "refined": "Refined",
+    "openLabel": "Open “{title}”",
+    "deleteLabel": "Delete “{title}”",
+    "confirmDelete": "Delete",
+    "cancel": "Cancel",
+    "deleteError": "Couldn't delete this story. Please try again."
   }
 }

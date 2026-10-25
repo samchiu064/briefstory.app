@@ -13,13 +13,13 @@ import { buttonVariants } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Tv, Eye, EyeOff, Anchor } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import type { Story } from '@/db/schema'
+import type { PublicStory } from '@/types/story'
 import { categoryKey } from '@/lib/categories'
 import { STAR_STEPS } from '@/lib/star'
 import { cn } from '@/lib/utils'
 
 interface Props {
-  story: Story
+  story: PublicStory
 }
 
 export function TeleprompterModal({ story }: Props) {

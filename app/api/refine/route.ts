@@ -3,7 +3,9 @@ import { generateText, Output } from 'ai'
 import { openai } from '@ai-sdk/openai'
 import { z } from 'zod'
 import { StarStoryOutputSchema } from '@/types/story'
-import { createStory } from '@/lib/dal/stories'
+import { createStory, toPublicStory } from '@/lib/dal/stories'
+import { REFINED_PREFIX } from '@/lib/story-input'
+import { getOrCreateVisitorId } from '@/lib/visitor'
 import { LIMITS } from '@/lib/limits'
 import { languageEnum, categoryEnum } from '@/db/schema'
 
@@ -80,7 +82,9 @@ ${additionalContext}`,
 
     // 將修訂後的新故事寫入 DB
     const insertedStory = await createStory({
-      rawInput: `[Refined] ${additionalContext}`,
+      // 精煉版本也歸屬到這個瀏覽器，會以獨立一筆出現在歷史紀錄
+      userId: await getOrCreateVisitorId(),
+      rawInput: `${REFINED_PREFIX}${additionalContext}`,
       category: originalStory.category,
       outputLanguage: originalStory.outputLanguage,
       title: aiResult.title,
@@ -92,7 +96,10 @@ ${additionalContext}`,
       followUpQuestions: aiResult.followUpQuestions ?? [],
     })
 
-    return NextResponse.json({ success: true, data: insertedStory })
+    return NextResponse.json({
+      success: true,
+      data: toPublicStory(insertedStory),
+    })
   } catch (error) {
     console.error('Error refining STAR story:', error)
     return NextResponse.json(

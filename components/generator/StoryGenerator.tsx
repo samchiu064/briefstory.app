@@ -2,11 +2,13 @@
 
 import { useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
-import type { Story } from '@/db/schema'
+import type { PublicStory } from '@/types/story'
+import { parseRawInput } from '@/lib/story-input'
 import { StoryForm, type OutputLanguage } from './StoryForm'
 import { RefinePanel } from './RefinePanel'
 import { StoryResult } from './StoryResult'
 import { StoryPlaceholder } from './StoryPlaceholder'
+import { HistoryDialog } from './HistoryDialog'
 
 // 頁面上唯一需要互動的區塊：所有狀態與 API 呼叫集中在這裡，子元件只負責顯示
 export function StoryGenerator() {
@@ -21,7 +23,7 @@ export function StoryGenerator() {
   )
 
   const [loading, setLoading] = useState(false)
-  const [story, setStory] = useState<Story | null>(null)
+  const [story, setStory] = useState<PublicStory | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   const [additionalInput, setAdditionalInput] = useState('')
@@ -59,6 +61,23 @@ export function StoryGenerator() {
     } finally {
       setRefining(false)
     }
+  }
+
+  // 從歷史紀錄開啟：輸出放回結果卡片，原始輸入放回表單
+  const handleSelectHistory = (selected: PublicStory) => {
+    const input = parseRawInput(selected.rawInput)
+    setStory(selected)
+    setCategory(selected.category ?? 'General')
+    setOutputLanguage(selected.outputLanguage)
+    // 精煉版本的 rawInput 是補充內容，不是履歷原文，所以不覆蓋表單
+    if (!input.refined) setResumeContent(input.text)
+    setAdditionalInput('')
+    setError(null)
+  }
+
+  // 刪掉的正好是目前顯示的故事時，一併清掉結果卡片
+  const handleDeletedHistory = (id: string) => {
+    if (story?.id === id) setStory(null)
   }
 
   const handleSubmit = async (e: React.SubmitEvent) => {
@@ -107,6 +126,12 @@ export function StoryGenerator() {
         error={error}
         loading={loading}
         onSubmit={handleSubmit}
+        headerAction={
+          <HistoryDialog
+            onSelect={handleSelectHistory}
+            onDeleted={handleDeletedHistory}
+          />
+        }
       >
         {/* 有故事之後才顯示精煉區塊（沒有故事時 handleRefine 不會做任何事） */}
         {story && (

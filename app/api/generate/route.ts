@@ -4,7 +4,8 @@ import { openai } from '@ai-sdk/openai'
 import { z } from 'zod'
 import { languageEnum, categoryEnum, NewStory } from '@/db/schema'
 import { StarStoryOutputSchema } from '@/types/story'
-import { createStory } from '@/lib/dal/stories'
+import { createStory, toPublicStory } from '@/lib/dal/stories'
+import { getOrCreateVisitorId } from '@/lib/visitor'
 import { LIMITS } from '@/lib/limits'
 
 // 1. 定義前端發送過來的 Request Payload 規格
@@ -65,6 +66,8 @@ export async function POST(req: NextRequest) {
 
     // 組裝寫入 DB 的 NewStory 物件
     const newStoryData: NewStory = {
+      // 歸屬到這個瀏覽器，之後才能在「歷史紀錄」看到
+      userId: await getOrCreateVisitorId(),
       title: aiResult.title,
       rawInput: resumeContent,
       category: category,
@@ -82,7 +85,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      data: insertedStory,
+      data: toPublicStory(insertedStory),
     })
   } catch (error) {
     console.error('Error generating STAR story:', error)
