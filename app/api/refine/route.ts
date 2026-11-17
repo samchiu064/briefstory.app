@@ -56,7 +56,7 @@ export async function POST(req: Request) {
       output: Output.object({
         schema: StarStoryOutputSchema,
       }),
-      system: `You are an elite Tech Interview Coach specializing in Behavioral Interviews.
+      instructions: `You are an elite Tech Interview Coach specializing in Behavioral Interviews.
 Your task is to REFINE and ENHANCE an existing STAR story by incorporating additional user-provided context.
 
 Target Category: ${originalStory.category}
