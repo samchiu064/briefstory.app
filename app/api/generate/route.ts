@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { generateText, Output } from 'ai'
-import { openai } from '@ai-sdk/openai'
+import { storyModel, storyModelOptions } from '@/lib/ai'
 import { z } from 'zod'
 import { languageEnum, categoryEnum, NewStory } from '@/db/schema'
 import { StarStoryOutputSchema } from '@/types/story'
@@ -41,7 +41,8 @@ export async function POST(req: NextRequest) {
         : '重要規範：請務必使用【繁體中文 (Traditional Chinese)】編寫所有內容。'
 
     const { output: aiResult } = await generateText({
-      model: openai('gpt-4o-mini'),
+      model: storyModel,
+      providerOptions: storyModelOptions,
       maxOutputTokens: LIMITS.maxOutputTokens,
       output: Output.object({
         schema: StarStoryOutputSchema,

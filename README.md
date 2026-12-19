@@ -52,7 +52,7 @@ BriefStory helps with both steps:
 | Area | Technology |
 | --- | --- |
 | Framework | [Next.js 16](https://nextjs.org) (App Router, Turbopack, Cache Components), [React 19](https://react.dev), TypeScript |
-| AI | [Vercel AI SDK](https://ai-sdk.dev) with OpenAI `gpt-4o-mini`, structured output validated by [Zod](https://zod.dev) |
+| AI | [Vercel AI SDK](https://ai-sdk.dev) with OpenAI `gpt-6-luna`, structured output validated by [Zod](https://zod.dev) |
 | Database | [Neon](https://neon.tech) serverless Postgres, [Drizzle ORM](https://orm.drizzle.team) and Drizzle Kit |
 | UI | [Tailwind CSS v4](https://tailwindcss.com), [shadcn/ui](https://ui.shadcn.com) on [Base UI](https://base-ui.com), [Lucide](https://lucide.dev) icons |
 | Internationalization | [next-intl](https://next-intl.dev) with locale-prefixed routes (`/en`, `/zh-TW`) |

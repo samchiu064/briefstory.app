@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { generateText, Output } from 'ai'
-import { openai } from '@ai-sdk/openai'
+import { storyModel, storyModelOptions } from '@/lib/ai'
 import { z } from 'zod'
 import { StarStoryOutputSchema } from '@/types/story'
 import { createStory, toPublicStory } from '@/lib/dal/stories'
@@ -51,7 +51,8 @@ export async function POST(req: Request) {
 
     // 呼叫 AI 進行精煉修訂
     const { output: aiResult } = await generateText({
-      model: openai('gpt-4o-mini'),
+      model: storyModel,
+      providerOptions: storyModelOptions,
       maxOutputTokens: LIMITS.maxOutputTokens,
       output: Output.object({
         schema: StarStoryOutputSchema,
